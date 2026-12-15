@@ -3,18 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Congratulations Ma’am Cris! - NAPOLCOM 1st Class</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-
+  <title>Ma’am Cris - NAPOLCOM 1st Class</title>
   <style>
-    :root {
-      --gold-primary: #ffd700;
-      --gold-secondary: #ffaa00;
-      --navy-dark: #061026;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,47 +16,18 @@
       height: 100%;
       overflow: hidden;
       background: #000;
-      font-family: 'Montserrat', sans-serif;
-      color: #ffffff;
     }
 
-    /* Fullscreen Viewport Container */
-    .video-container {
+    video {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
-      overflow: hidden;
+      object-fit: cover;
+      display: block;
       background: #000;
     }
 
-    /* Full-View Video (fills 100% of screen edge-to-edge) */
-    video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      z-index: 1;
-    }
-
-    /* Subtle dark vignette so text stays readable over full-bleed video */
-    .video-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.55) 0%,
-        rgba(0, 0, 0, 0) 28%,
-        rgba(0, 0, 0, 0) 75%,
-        rgba(0, 0, 0, 0.65) 100%
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Confetti Canvas Overlay */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -75,235 +36,43 @@
       pointer-events: none;
       z-index: 5;
     }
-
-    /* Dynamic Top Congratulatory Banner */
-    .congrats-header {
-      position: absolute;
-      top: 3%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      text-align: center;
-      width: 90%;
-      max-width: 820px;
-      background: linear-gradient(135deg, rgba(6, 16, 38, 0.65), rgba(15, 35, 80, 0.55));
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      border-radius: 20px;
-      padding: 14px 24px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 215, 0, 0.2);
-      animation: slideDownFade 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .badge-tag {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--gold-secondary), var(--gold-primary));
-      color: #061026;
-      font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      border-radius: 50px;
-      margin-bottom: 6px;
-      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
-    }
-
-    .congrats-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.4rem, 3.8vw, 2.5rem);
-      font-weight: 900;
-      background: linear-gradient(to right, #fff3b0, #ffd700, #ffaa00, #fff3b0);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 3s linear infinite;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .congrats-subtitle {
-      font-size: clamp(0.9rem, 2vw, 1.2rem);
-      font-weight: 600;
-      color: #f1f5f9;
-      letter-spacing: 0.5px;
-    }
-
-    .proud-message {
-      margin-top: 4px;
-      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
-      font-weight: 800;
-      color: var(--gold-primary);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      animation: pulseGlow 2s infinite alternate;
-    }
-
-    /* Bottom Controls & Banner */
-    .bottom-bar {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      width: 94%;
-    }
-
-    .action-btn {
-      background: rgba(6, 16, 38, 0.75);
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      color: #ffffff;
-      padding: 9px 18px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-      transition: all 0.25s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .action-btn:hover {
-      background: rgba(255, 215, 0, 0.25);
-      border-color: var(--gold-primary);
-      color: var(--gold-primary);
-      transform: translateY(-2px);
-    }
-
-    /* Animations */
-    @keyframes slideDownFade {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -30px);
-      }
-      100% {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
-    }
-
-    @keyframes shimmer {
-      to {
-        background-position: 200% center;
-      }
-    }
-
-    @keyframes pulseGlow {
-      from {
-        text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
-      }
-      to {
-        text-shadow: 0 0 18px rgba(255, 215, 0, 0.85);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .congrats-header {
-        top: 2%;
-        padding: 10px 14px;
-      }
-      .bottom-bar {
-        bottom: 14px;
-        gap: 8px;
-      }
-      .action-btn {
-        padding: 8px 14px;
-        font-size: 12px;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <div class="video-container">
-    <!-- Main Full-View Video -->
-    <video
-      id="celebrationVideo"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-    >
-      <source src="crisnap.mp4" type="video/mp4">
-      Your browser does not support HTML5 video.
-    </video>
+  <video
+    id="celebrationVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src="crisnap.mp4" type="video/mp4">
+  </video>
 
-    <!-- Gradient Overlay for Text Readability -->
-    <div class="video-vignette"></div>
-
-    <!-- Celebratory Confetti Overlay -->
-    <canvas id="confetti-canvas"></canvas>
-
-    <!-- Dynamic Congratulatory Header -->
-    <header class="congrats-header">
-      <div class="badge-tag">★ Official Achievement ★</div>
-      <h1 class="congrats-title">Congratulations, Ma’am Cris!</h1>
-      <p class="congrats-subtitle">NAPOLCOM 1st Class Examination Passer</p>
-      <p class="proud-message">We Are So Proud of You!</p>
-    </header>
-
-    <!-- Bottom Interactive Controls & Link -->
-    <div class="bottom-bar">
-      <button id="soundToggleBtn" class="action-btn" type="button">
-        🔊 Tap for Sound
-      </button>
-      <button id="fitToggleBtn" class="action-btn" type="button">
-        🖼️ Fit: Full Screen
-      </button>
-      <button id="confettiBtn" class="action-btn" type="button">
-        🎉 Celebrate Again
-      </button>
-      <a
-        href="https://www.facebook.com/photo/?fbid=997785769940806&set=a.138346612551397"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="action-btn"
-      >
-        <span>📢 View Photo on Facebook</span>
-      </a>
-    </div>
-  </div>
+  <canvas id="confetti-canvas"></canvas>
 
   <script>
     const video = document.getElementById("celebrationVideo");
-    const soundBtn = document.getElementById("soundToggleBtn");
-    const fitBtn = document.getElementById("fitToggleBtn");
-    const confettiBtn = document.getElementById("confettiBtn");
 
-    // Toggle video audio
-    soundBtn.addEventListener("click", () => {
+    // Unmute video on first tap/click anywhere on the screen
+    const enableSound = () => {
       if (video.muted) {
         video.muted = false;
         video.volume = 1.0;
-        soundBtn.textContent = "🔇 Mute Sound";
-      } else {
-        video.muted = true;
-        soundBtn.textContent = "🔊 Tap for Sound";
+        video.play().catch(() => {});
       }
-    });
+      document.removeEventListener("click", enableSound);
+      document.removeEventListener("touchstart", enableSound);
+    };
+    document.addEventListener("click", enableSound);
+    document.addEventListener("touchstart", enableSound);
 
-    // Toggle between full-screen fill (cover) and original aspect ratio (contain)
-    let isFullCover = true;
-    fitBtn.addEventListener("click", () => {
-      isFullCover = !isFullCover;
-      video.style.objectFit = isFullCover ? "cover" : "contain";
-      fitBtn.textContent = isFullCover ? "🖼️ Fit: Full Screen" : "🖼️ Fit: Original";
-    });
-
-    // Dynamic Gold & Police-Blue Confetti Animation
+    // Confetti overlay
     const canvas = document.getElementById("confetti-canvas");
     const ctx = canvas.getContext("2d");
-    let particles = [];
+    const particles = [];
     const colors = ["#ffd700", "#ffaa00", "#ffffff", "#3b82f6", "#1d4ed8"];
 
     function resizeCanvas() {
@@ -313,26 +82,24 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function createConfetti(count = 120) {
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          w: Math.random() * 10 + 5,
-          h: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: Math.random() * 3 + 1.5,
-          speedX: Math.random() * 2 - 1,
-          rotation: Math.random() * 360,
-          rotationSpeed: Math.random() * 6 - 3
-        });
-      }
+    for (let i = 0; i < 110; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 1.5,
+        speedX: Math.random() * 2 - 1,
+        rotation: Math.random() * 360,
+        rotationSpeed: Math.random() * 6 - 3
+      });
     }
 
     function animateConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((p, index) => {
+      particles.forEach((p) => {
         p.y += p.speedY;
         p.x += p.speedX;
         p.rotation += p.rotationSpeed;
@@ -345,24 +112,15 @@
         ctx.restore();
 
         if (p.y > canvas.height) {
-          if (particles.length <= 120) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
-          } else {
-            particles.splice(index, 1);
-          }
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
         }
       });
 
       requestAnimationFrame(animateConfetti);
     }
 
-    createConfetti(110);
     animateConfetti();
-
-    confettiBtn.addEventListener("click", () => {
-      createConfetti(100);
-    });
   </script>
 </body>
 </html>
